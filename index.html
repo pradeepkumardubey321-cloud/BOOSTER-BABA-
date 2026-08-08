@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOSTER BABA COURSE</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#080b16;
+  color:white;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#11182a;
+  padding:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #293454;
+}
+.logo{
+  color:#ffd400;
+  font-size:21px;
+  font-weight:bold;
+}
+.walletBtn{
+  background:#20c77a;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:10px 14px;
+  font-weight:bold;
+}
+.container{
+  max-width:850px;
+  margin:auto;
+  padding:18px;
+}
+.card{
+  background:#11182a;
+  border:1px solid #293454;
+  border-radius:18px;
+  padding:18px;
+  margin:16px 0;
+}
+.thumb{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:14px;
+  background:#222;
+}
+.price{
+  font-size:28px;
+  font-weight:bold;
+  color:#ffd400;
+  margin:12px 0;
+}
+.old{
+  color:#888;
+  text-decoration:line-through;
+  font-size:17px;
+}
+button{
+  cursor:pointer;
+}
+.btn{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:11px;
+  background:#ffd400;
+  color:#111;
+  font-size:17px;
+  font-weight:bold;
+  margin-top:8px;
+}
+.green{background:#20c77a;color:white}
+.blue{background:#4285f4;color:white}
+input,select{
+  width:100%;
+  padding:13px;
+  margin:6px 0;
+  border-radius:9px;
+  border:1px solid #46506d;
+  background:#0b1020;
+  color:white;
+}
+.qr{
+  display:block;
+  width:260px;
+  max-width:100%;
+  background:white;
+  padding:8px;
+  border-radius:12px;
+  margin:12px auto;
+}
+.balance{
+  font-size:40px;
+  color:#20c77a;
+  font-weight:bold;
+}
+.small{
+  color:#b9c0d4;
+  font-size:14px;
+}
+.hidden{display:none}
+.ref{
+  background:#171d31;
+  padding:14px;
+  border-radius:12px;
+  word-break:break-all;
+}
+.close{
+  float:right;
+  background:#333b52;
+  color:white;
+  border:0;
+  padding:7px 10px;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🚀 BOSTER BABA</div>
+  <button class="walletBtn" onclick="openWallet()">👛 Wallet</button>
+</header>
+
+<div class="container">
+
+<div class="card">
+  <h2>📚 BOSTER BABA COURSE</h2>
+  <p>Class 10 और Class 12 के Important Common Questions & PDF Notes</p>
+</div>
+
+<!-- CLASS 10 -->
+<div class="card">
+  <div style="background:#26304a;padding:40px;text-align:center;border-radius:14px;font-size:35px;font-weight:bold">
+    CLASS 10
+  </div>
+
+  <div class="price">
+    ₹59 <span class="old">₹999</span>
+  </div>
+
+  <p>Science • SST • Mathematics</p>
+  <button class="btn" onclick="selectCourse(10)">
+    Class 10 Course खरीदें
+  </button>
+</div>
+
+<!-- CLASS 12 -->
+<div class="card">
+  <div style="background:#3a2548;padding:40px;text-align:center;border-radius:14px;font-size:35px;font-weight:bold">
+    CLASS 12
+  </div>
+
+  <div class="price">
+    ₹79 <span class="old">₹1499</span>
+  </div>
+
+  <p>Science • Important Questions • PDF Notes</p>
+  <button class="btn" onclick="selectCourse(12)">
+    Class 12 Course खरीदें
+  </button>
+</div>
+
+<!-- SIGNUP -->
+<div id="signup" class="card hidden">
+  <button class="close" onclick="closeBox('signup')">X</button>
+  <h2>👤 Signup</h2>
+
+  <input id="name" placeholder="अपना नाम">
+  <input id="email" type="email" placeholder="Gmail">
+  <input id="phone" placeholder="Mobile Number">
+
+  <select id="board">
+    <option>CBSE</option>
+    <option>ICSE</option>
+    <option>UP Board</option>
+  </select>
+
+  <button class="btn blue" onclick="continuePayment()">
+    Continue
+  </button>
+</div>
+
+<!-- PAYMENT -->
+<div id="payment" class="card hidden">
+  <button class="close" onclick="closeBox('payment')">X</button>
+
+  <h2>💳 Course Payment</h2>
+
+  <p>Course: <b id="courseName"></b></p>
+  <p>Amount: <b id="coursePrice"></b></p>
+
+  <h3>UPI से Payment करें</h3>
+
+  <p>
+    UPI ID:
+    <b>8303267659@ibl</b>
+  </p>
+
+  <!-- QR CODE -->
+  <div style="background:white;color:#111;padding:15px;border-radius:12px;text-align:center">
+    <div style="font-size:20px;font-weight:bold;margin-bottom:10px">
+      UPI QR
+    </div>
+
+    <div style="
+      width:220px;
+      height:220px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:8px solid #111;
+      color:#111;
+      font-weight:bold;
+      font-size:14px;
+    ">
+      SCAN QR<br>
+      8303267659@ibl
+    </div>
+  </div>
+
+  <p class="small">
+    Payment करने के बाद screenshot upload करें।
+  </p>
+
+  <input type="file" id="paymentScreenshot" accept="image/*">
+
+  <button class="btn green" onclick="submitPayment()">
+    Payment Screenshot Submit
+  </button>
+
+  <p id="paymentMsg" class="small"></p>
+</div>
+
+<!-- WALLET -->
+<div id="wallet" class="card hidden">
+
+  <button class="close" onclick="closeBox('wallet')">X</button>
+
+  <h2>👛 My Wallet</h2>
+
+  <div class="balance">
+    ₹<span id="balance">0</span>
+  </div>
+
+  <p class="small">
+    Referral से मिलने वाली earning
+  </p>
+
+  <hr>
+
+  <h3>🔗 My Referral</h3>
+
+  <div class="ref">
+    Referral Code:
+    <b id="refCode"></b>
+    <br><br>
+
+    Referral Link:
+    <input id="refLink" readonly>
+  </div>
+
+  <button class="btn blue" onclick="copyReferral()">
+    🔗 Referral Link Copy
+  </button>
+
+  <button class="btn green" onclick="shareReferral()">
+    📤 Share Referral
+  </button>
+
+  <hr>
+
+  <h3>💸 Withdraw</h3>
+
+  <p>
+    Minimum Withdrawal:
+    <b>₹20</b>
+  </p>
+
+  <select id="withdrawType">
+    <option value="upi">UPI</option>
+    <option value="bank">Bank Account</option>
+  </select>
+
+  <input id="holder" placeholder="Account Holder Name">
+
+  <input id="upi" placeholder="UPI ID">
+
+  <input id="account" placeholder="Bank Account Number">
+
+  <input id="ifsc" placeholder="IFSC Code">
+
+  <button class="btn green" onclick="withdraw()">
+    💰 Withdraw
+  </button>
+
+  <p id="withdrawMsg" class="small"></p>
+
+</div>
+
+</div>
+
+<script>
+
+let selectedClass = 0;
+
+/* REFERRAL CODE */
+let myCode =
+localStorage.getItem("BB_REF_CODE");
+
+if(!myCode){
+
+  myCode =
+  "BB" +
+  Math.random()
+  .toString(36)
+  .substring(2,8)
+  .toUpperCase();
+
+  localStorage.setItem(
+    "BB_REF_CODE",
+    myCode
+  );
+}
+
+/* WALLET */
+let balance =
+Number(
+localStorage.getItem("BB_WALLET") || 0
+);
+
+/* CHECK INCOMING REFERRAL */
+let params =
+new URLSearchParams(
+window.location.search
+);
+
+let incomingRef =
+params.get("ref");
+
+if(incomingRef){
+
+  localStorage.setItem(
+    "BB_REFERRED_BY",
+    incomingRef
+  );
+
+}
+
+/* COURSE */
+function selectCourse(cls){
+
+  selectedClass = cls;
+
+  document
+  .getElementById("signup")
+  .classList.remove("hidden");
+
+  document
+  .getElementById("signup")
+  .scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+function continuePayment(){
+
+  let name =
+  document
+  .getElementById("name")
+  .value.trim();
+
+  let email =
+  document
+  .getElementById("email")
+  .value.trim();
+
+  let phone =
+  document
+  .getElementById("phone")
+  .value.trim();
+
+  if(!name || !email || !phone){
+
+    alert("सभी details भरें");
+
+    return;
+  }
+
+  document
+  .getElementById("signup")
+  .classList.add("hidden");
+
+  document
+  .getElementById("payment")
+  .classList.remove("hidden");
+
+  document
+  .getElementById("courseName")
+  .innerText =
+  "Class " + selectedClass;
+
+  document
+  .getElementById("coursePrice")
+  .innerText =
+  "₹" +
+  (selectedClass === 10 ? 59 : 79);
+
+}
+
+function submitPayment(){
+
+  let file =
+  document
+  .getElementById("paymentScreenshot")
+  .files[0];
+
+  if(!file){
+
+    alert(
+      "पहले payment screenshot upload करें"
+    );
+
+    return;
+  }
+
+  document
+  .getElementById("paymentMsg")
+  .innerText =
+  "✅ Screenshot submit हो गया। Payment verification के बाद course unlock होगा।";
+
+}
+
+/* WALLET */
+function openWallet(){
+
+  document
+  .getElementById("wallet")
+  .classList.remove("hidden");
+
+  updateWallet();
+
+  document
+  .getElementById("wallet")
+  .scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+function updateWallet(){
+
+  document
+  .getElementById("balance")
+  .innerText =
+  balance;
+
+  document
+  .getElementById("refCode")
+  .innerText =
+  myCode;
+
+  document
+  .getElementById("refLink")
+  .value =
+  window.location.href.split("?")[0]
+  + "?ref=" + myCode;
+
+}
+
+function copyReferral(){
+
+  let link =
+  document
+  .getElementById("refLink")
+  .value;
+
+  navigator.clipboard
+  .writeText(link);
+
+  alert(
+    "Referral link copy हो गया"
+  );
+
+}
+
+function shareReferral(){
+
+  let link =
+  document
+  .getElementById("refLink")
+  .value;
+
+  if(navigator.share){
+
+    navigator.share({
+
+      title:
+      "BOSTER BABA COURSE",
+
+      text:
+      "Course देखने के लिए link खोलें:",
+
+      url:link
+
+    });
+
+  }else{
+
+    copyReferral();
+
+  }
+
+}
+
+/* WITHDRAW */
+function withdraw(){
+
+  if(balance < 20){
+
+    alert(
+      "Minimum withdrawal ₹20 है"
+    );
+
+    return;
+
+  }
+
+  let type =
+  document
+  .getElementById("withdrawType")
+  .value;
+
+  let holder =
+  document
+  .getElementById("holder")
+  .value.trim();
+
+  if(!holder){
+
+    alert(
+      "Account Holder Name डालें"
+    );
+
+    return;
+
+  }
+
+  if(type === "upi"){
+
+    let upi =
+    document
+    .getElementById("upi")
+    .value.trim();
+
+    if(!upi){
+
+      alert("UPI ID डालें");
+
+      return;
+
+    }
+
+  }else{
+
+    let account =
+    document
+    .getElementById("account")
+    .value.trim();
+
+    let ifsc =
+    document
+    .getElementById("ifsc")
+    .value.trim();
+
+    if(!account || !ifsc){
+
+      alert(
+        "Bank Account और IFSC डालें"
+      );
+
+      return;
+
+    }
+
+  }
+
+  document
+  .getElementById("withdrawMsg")
+  .innerText =
+  "✅ Withdrawal request submitted.";
+
+}
+
+/* CLOSE */
+function closeBox(id){
+
+  document
+  .getElementById(id)
+  .classList.add("hidden");
+
+}
+
+updateWallet();
+
+</script>
+
+</body>
+</html>
